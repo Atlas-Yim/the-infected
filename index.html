@@ -14,6 +14,12 @@ canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;display:block;touch-
 .ttl{font-size:clamp(22px,6vw,44px);color:#ff2222;font-weight:bold;text-shadow:3px 3px 0 #800000,6px 6px 0 #400000;animation:flk 2s infinite}
 @keyframes flk{0%,95%,100%{opacity:1}96%{opacity:.4}98%{opacity:.8}}
 .sub{font-size:clamp(7px,2vw,11px);color:#555;letter-spacing:4px}
+.how{width:min(620px,94vw);border:2px solid #262626;background:linear-gradient(180deg,#101010,#080808);box-shadow:0 0 24px #000 inset,0 0 18px #ff222211;padding:10px 12px;text-align:left;color:#9a9a9a;font-size:clamp(7px,1.75vw,10px);line-height:1.65}
+.how h2{font-size:clamp(9px,2.4vw,13px);color:#ffd7a0;letter-spacing:2px;text-align:center;margin-bottom:5px}
+.howgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.how b{color:#fff}
+.how .warn{color:#ff5555}
+.how .goal{grid-column:1/-1;border-top:1px solid #222;margin-top:2px;padding-top:6px;text-align:center;color:#c9b08a}
 .wlbl{font-size:clamp(7px,2vw,10px);color:#888;letter-spacing:3px}
 .wgrid{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:640px}
 .wb{width:clamp(80px,17vw,115px);height:clamp(65px,13vw,88px);border:3px solid #333;background:#111;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:clamp(5px,1.2vw,7px);color:#777}
@@ -88,6 +94,14 @@ canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;display:block;touch-
 <div class="sc on" id="menu">
   <div class="ttl">THE INFECTED</div>
   <div class="sub">WAVE SURVIVAL</div>
+  <div class="how">
+    <h2>HOW TO PLAY</h2>
+    <div class="howgrid">
+      <div><b>Desktop:</b> Move with <b>WASD</b>, aim with the mouse, click/hold to shoot. Press <b>E</b> for the shop, <b>T</b> to place a trap, and <b>P</b> or <b>Esc</b> to pause.</div>
+      <div><b>Mobile:</b> Use the left joystick to move and the right joystick to aim/fire. Tap 🛒 for the shop and 🪤 for traps.</div>
+      <div class="goal">Survive each wave, earn gold from kills, buy upgrades between waves, and keep moving. <span class="warn">If you stand still too long, they find you.</span></div>
+    </div>
+  </div>
   <div id="continuebtn" style="display:none;flex-direction:column;align-items:center;gap:6px;padding:10px 20px;border:2px solid #ffd700;background:#1a1200;cursor:pointer;margin-bottom:4px" onclick="loadAndContinue()">
     <span style="font-size:clamp(8px,2vw,11px);color:#ffd700;font-weight:bold">▶ CONTINUE</span>
     <span id="continueinfo" style="font-size:clamp(6px,1.5vw,8px);color:#888"></span>
