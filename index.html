@@ -60,7 +60,7 @@ canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;display:block;touch-
 .shopbtn{padding:5px 10px;background:#1a1200;color:#ffd700;border:2px solid #332200;font-size:clamp(5px,1.5vw,7px);cursor:pointer;white-space:nowrap}
 #shop{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:60;display:none;align-items:center;justify-content:center}
 #shop.on{display:flex}
-.spanel{background:#0d0d0d;border:3px solid #ffd700;padding:16px;width:min(560px,96vw);max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.spanel{background:#0d0d0d;border:3px solid #ffd700;padding:16px;width:min(560px,96vw);max-height:85vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;gap:8px}
 .stitle{font-size:clamp(9px,3vw,13px);color:#ffd700;text-align:center;font-weight:bold}
 .sgold{font-size:18px;color:#ffd700;text-align:center}
 .ssect{font-size:6px;color:#555;letter-spacing:2px;border-bottom:1px solid #1a1a1a;padding-bottom:3px;margin-top:4px}
@@ -971,8 +971,13 @@ document.getElementById("enum").textContent=G.enemies.length;
 document.getElementById("killval").textContent=G.kills||0;
 }
 // ══ SHOP ══
-function openShop(){document.getElementById("shop").classList.add("on");document.getElementById("shopgold").textContent="💰 "+G.gold;renderShop();G.paused=true;if(G.idle)G.idle.timer=0;}
+function openShop(){const p=document.querySelector("#shop .spanel");document.getElementById("shop").classList.add("on");if(p)p.scrollTop=0;document.getElementById("shopgold").textContent="💰 "+G.gold;renderShop();G.paused=true;if(G.idle)G.idle.timer=0;}
 function closeShop(){document.getElementById("shop").classList.remove("on");G.paused=false;}
+const shopPanel=document.querySelector("#shop .spanel");let shopTouchY=0;
+if(shopPanel){
+shopPanel.addEventListener("touchstart",ev=>{shopTouchY=ev.touches[0].clientY;ev.stopPropagation();},{passive:false});
+shopPanel.addEventListener("touchmove",ev=>{const y=ev.touches[0].clientY;shopPanel.scrollTop+=shopTouchY-y;shopTouchY=y;ev.preventDefault();ev.stopPropagation();},{passive:false});
+}
 function renderShop(){
 const body=document.getElementById("shopbody");body.innerHTML="";
 const kills=G.kills||0;
@@ -1122,7 +1127,7 @@ const ajb=document.getElementById("ajb"),ajk=document.getElementById("ajk");
 const JR=43,AJR=43;let movId=null,aimId=null,aimBX=0,aimBY=0;
 jb.addEventListener("touchstart",ev=>{ev.preventDefault();const t=ev.changedTouches[0];movId=t.identifier;G.joy.on=true;G.joy.bx=t.clientX;G.joy.by=t.clientY;G.joy.dx=0;G.joy.dy=0;},{passive:false});
 ajb.addEventListener("touchstart",ev=>{ev.preventDefault();const t=ev.changedTouches[0];if(aimId!==null)return;aimId=t.identifier;const r=ajb.getBoundingClientRect();aimBX=r.left+r.width/2;aimBY=r.top+r.height/2;G.aimJ.on=true;G.aimJ.dx=0;G.aimJ.dy=0;if(G.placing)placeTrap();},{passive:false});
-document.addEventListener("touchmove",ev=>{ev.preventDefault();
+document.addEventListener("touchmove",ev=>{if(document.getElementById("shop").classList.contains("on")&&ev.target.closest(".spanel"))return;ev.preventDefault();
 for(const t of ev.changedTouches){
 if(t.identifier===movId&&G.joy.on){const dx=t.clientX-G.joy.bx,dy=t.clientY-G.joy.by;const dist=Math.sqrt(dx*dx+dy*dy)||1,cl=Math.min(dist,JR),ang=Math.atan2(dy,dx);G.joy.dx=Math.cos(ang)*(cl/JR);G.joy.dy=Math.sin(ang)*(cl/JR);jk.style.left=(Math.cos(ang)*cl+JR-22)+"px";jk.style.top=(Math.sin(ang)*cl+JR-22)+"px";}
 if(t.identifier===aimId&&G.aimJ.on){const dx=t.clientX-aimBX,dy=t.clientY-aimBY;const dist=Math.sqrt(dx*dx+dy*dy)||1,cl=Math.min(dist,AJR),ang=Math.atan2(dy,dx);G.aimJ.dx=Math.cos(ang)*(cl/AJR);G.aimJ.dy=Math.sin(ang)*(cl/AJR);ajk.style.left=(Math.cos(ang)*cl+AJR-22)+"px";ajk.style.top=(Math.sin(ang)*cl+AJR-22)+"px";if(G.p){const R=2;G.aim.wx=G.p.wx+G.aimJ.dx*R;G.aim.wy=G.p.wy+G.aimJ.dy*R;G.aim.manual=true;}}
