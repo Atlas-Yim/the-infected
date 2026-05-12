@@ -178,7 +178,7 @@ const WORLDS={
 };
 // ══ WEAPONS ══
 const WDEFS=[
-  {id:"rifle",n:"RIFLE",ic:"🎯",dmg:55,fr:700,ammo:-1,rng:true,spd:13,auto:false,unl:false},
+  {id:"rifle",n:"RIFLE",ic:"🎯",dmg:55,fr:950,ammo:-1,rng:true,spd:13,auto:false,unl:false},
   {id:"ar",n:"AR",ic:"🔫",dmg:10,fr:380,ammo:-1,rng:true,spd:10,auto:true,unl:false},
 ];
 // ══ TRAPS ══
@@ -1109,7 +1109,7 @@ if(!G)return;const r=canvas.getBoundingClientRect();const wc=screenToWorld(e.cli
 });
 canvas.addEventListener("mousedown",e=>{
 if(!G)return;const r=canvas.getBoundingClientRect();const wc=screenToWorld(e.clientX-r.left,e.clientY-r.top);G.aim.wx=wc.wx;G.aim.wy=wc.wy;G.aim.mouse=true;
-if(G.placing)placeTrap();else{G.shooting=true;const w=G.weapons[G.sw];if(w&&!w.auto){G.p.lastShot[G.sw]=0;shoot();}}
+if(G.placing)placeTrap();else{G.shooting=true;const w=G.weapons[G.sw];if(w&&!w.auto)shoot();}
 });
 canvas.addEventListener("mouseup",()=>{if(G)G.shooting=false;});
 canvas.addEventListener("mouseleave",()=>{if(G){G.shooting=false;G.aim.mouse=false;}});
@@ -1134,7 +1134,7 @@ if(t.identifier===movId){movId=null;G.joy.on=false;G.joy.dx=0;G.joy.dy=0;jk.styl
 if(t.identifier===aimId){
 aimId=null;const wasDragged=Math.abs(G.aimJ.dx)>.15||Math.abs(G.aimJ.dy)>.15;
 const w=G.weapons[G.sw];
-if(wasDragged&&G.running&&!G.paused&&w?.unl&&!w.auto){G.p.lastShot[G.sw]=0;shoot();}
+if(wasDragged&&G.running&&!G.paused&&w?.unl&&!w.auto)shoot();
 G.aimJ.on=false;G.aimJ.dx=0;G.aimJ.dy=0;G.aim.manual=false;ajk.style.left="32px";ajk.style.top="32px";
 }
 }
